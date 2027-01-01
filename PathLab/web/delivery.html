@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PathLab — Delivery Rider Route Planner</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="delivery.css">
+<script src="delivery.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span><i></i></div><div><strong>PathLab</strong><small>CS332 · Real-world problem solving</small></div></div>
+  <div class="header-actions"><div class="engine" id="delivery-engine"><span></span>C++ engine connecting</div><a class="back-link" href="index.html">← Graph Lab</a></div>
+</header>
+<main>
+  <section class="intro delivery-intro"><div><div class="usecase-label"><span></span>Delivery logistics</div><h1>Delivery rider route planner</h1><p>Find the shortest available road route from a pickup location to a customer.</p></div><button id="reset-delivery" class="secondary">Reset scenario</button></section>
+  <div class="delivery-workspace">
+    <section class="panel delivery-map">
+      <div class="panel-heading"><div><h2>Neighborhood road network</h2><p id="delivery-road-count">8 locations · 10 two-way roads</p></div><span class="map-note">Illustrative map</span></div>
+      <div class="map-area"><canvas id="delivery-canvas" aria-label="Illustrative neighborhood road network with highlighted shortest delivery route"></canvas></div>
+      <div class="delivery-legend"><span><i class="legend-point depot"></i>Pickup</span><span><i class="legend-point customer"></i>Customer</span><span><i class="legend-line chosen"></i>Shortest route</span><span><i class="legend-line blocked"></i>Closed road</span><span><i class="legend-line normal-road"></i>Available road</span></div>
+    </section>
+    <aside class="panel delivery-controls">
+      <div class="delivery-controls-heading"><h2>Plan a delivery</h2><p>Choose a pickup and drop-off in the demo network.</p></div>
+      <form id="delivery-form">
+        <label class="location-field"><span class="location-marker pickup-marker"></span><span class="location-input">Pickup location<select id="delivery-source" aria-label="Pickup location"></select></span></label>
+        <label class="location-field"><span class="location-marker customer-marker"></span><span class="location-input">Customer destination<select id="delivery-target" aria-label="Customer destination"></select></span></label>
+        <div class="closure-section"><div class="closure-title"><div><h3>Road conditions</h3><p>Simulate closures to find another route.</p></div><span id="closed-count" class="status muted">0 closed</span></div>
+          <details>
+            <summary>Manage road closures</summary>
+            <div id="closure-list" class="closure-list"></div>
+            <button type="button" id="reopen-roads" class="text-button">Reopen all roads</button>
+          </details>
+        </div>
+        <label class="location-field"><span class="location-input">Benchmark runs<input id="delivery-runs" type="number" min="1" max="100" step="1" value="5" required></span></label><button id="delivery-solve" class="primary full" type="submit" disabled>Find shortest delivery route <span aria-hidden="true">→</span></button>
+        <div id="delivery-message" class="feedback" role="status" aria-live="polite"></div>
+      </form>
+      <div class="delivery-summary">
+        <div class="summary-heading"><span>Shortest road distance</span><span id="delivery-verified" class="status muted">Not calculated</span></div>
+        <strong id="delivery-distance" class="delivery-distance">—</strong><span id="delivery-distance-unit"></span>
+        <p id="delivery-summary-note">Choose a route to calculate the distance.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="delivery-result-grid" aria-live="polite">
+    <section class="panel route-details">
+      <div class="panel-heading"><div><h2>Delivery route</h2><p id="delivery-route-count">Route waypoints will appear here.</p></div></div>
+      <ol class="route-list" id="delivery-route"><li class="route-placeholder">No route calculated.</li></ol>
+    </section>
+    <section class="panel delivery-comparison">
+      <div class="panel-heading"><div><h2>Algorithm comparison</h2><p id="delivery-runs-note">Median of 5 executions by the C++ engine</p></div></div>
+      <div class="metrics"><div class="metric"><span>Array-based Dijkstra</span><strong id="delivery-array-time">—</strong><small id="delivery-array-ops">Slot inspections: —</small></div><div class="metric heap-metric"><span>Min-heap Dijkstra</span><strong id="delivery-heap-time">—</strong><small id="delivery-heap-ops">Heap comparisons: —</small></div></div>
+      <div id="delivery-comparison-note" class="comparison-note">Find a route to compare both implementations.</div>
+      <div class="demo-explanation"><strong>How this solves the problem</strong><p>Each road is a weighted edge and each location is a vertex. Dijkstra's algorithm selects the minimum-distance route while respecting the available roads. Intermediate locations are waypoints, not extra pickups.</p></div>
+    </section>
+  </div>
+  <div class="data-note">Demo data: distances and locations are illustrative. This is a route-planning simulation, not live GPS or navigation directions.</div>
+  <footer>Design & Analysis of Algorithms · NASTP Institute of Information Technology</footer>
+</main>
+</body>
+</html>

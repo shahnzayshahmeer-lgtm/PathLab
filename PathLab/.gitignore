@@ -1,0 +1,13 @@
+.build/
+__pycache__/
+*.pyc
+node_modules/
+.vercel/
+.env
+.env.*
+dijkstra
+dijkstra.exe
+
+# Personal academic deliverables (keep original ZIP privately)
+report/
+results/

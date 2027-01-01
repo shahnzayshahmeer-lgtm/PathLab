@@ -1,0 +1,10 @@
+Illustrative delivery network (edge costs in metres; roads are two-way).
+0 Restaurant pickup
+1 West Junction
+2 Grocery pickup
+3 Park Junction
+4 Market Square
+5 Service Lane
+6 Maple Apartments
+7 Business Center
+Default source: 0. Default customer: 6. Expected distance: 910 metres.

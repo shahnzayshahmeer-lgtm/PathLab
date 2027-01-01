@@ -1,0 +1,8 @@
+{
+  "name": "pathlab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dijkstra graph lab and delivery route simulator",
+  "scripts": { "start": "python server.py" },
+  "engines": { "node": "22.x" }
+}

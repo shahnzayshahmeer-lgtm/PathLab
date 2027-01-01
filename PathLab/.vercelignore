@@ -1,0 +1,7 @@
+report/
+results/
+analysis/
+datasets/
+tests/
+.build/
+__pycache__/
